@@ -1,0 +1,68 @@
+{% extends "index.html" %}
+
+
+{% block content %}
+
+    <style>
+        body {
+            background-color: #fff8f0;
+            font-family: Arial, sans-serif;
+        }
+        .thank-you-container {
+            max-width: 700px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .pizza-icon {
+            font-size: 60px;
+            color: #ff5733;
+        }
+        .order-details {
+            text-align: left;
+            margin-top: 20px;
+        }
+        .order-details h5 {
+            color: #ff5733;
+            border-bottom: 2px solid #ffe5d0;
+            padding-bottom: 5px;
+        }
+        .btn-home {
+            background-color: #ff5733;
+            color: white;
+            border-radius: 25px;
+            padding: 10px 20px;
+            margin-top: 20px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-home:hover {
+            background-color: #e14e2a;
+        }
+    </style>
+    
+    <div class="thank-you-container">
+        <div class="pizza-icon">🍕</div>
+        <h2>Thank You for Your Order!</h2>
+        <p>Your pizza is being prepared and will be delivered soon.</p>
+
+        <div class="order-details">
+            <h5>Order Summary</h5>
+            <p><strong>Product:</strong> {{ order.product.name }}</p>
+            <p><strong>Full Name:</strong> {{ order.full_name }}</p>
+            <p><strong>Phone Number:</strong> {{ order.phone_number }}</p>
+            <p><strong>Quantity:</strong> {{ order.quantity }}</p>
+            <p><strong>Shipping Address:</strong> {{ order.Shipping_Address }}</p>
+            <p><strong>Order Notes:</strong> {{ order.Order_Notes }}</p>
+        </div>
+
+        <a href="{% url 'Home' %}" class="btn-home">Back to Home</a>
+    </div>
+
+=
+
+{% endblock content %}
+    

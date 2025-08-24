@@ -1,0 +1,80 @@
+{% extends 'index.html' %}
+{% load widget_tweaks %}
+{% block content %}
+    <style>
+        body {
+            background-color: #fff8f0;
+            font-family: Arial, sans-serif;
+        }
+        .order-card {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 25px;
+            border-radius: 15px;
+            background-color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-top: 8px solid #d62828;
+        }
+        .order-card h2 {
+            color: #d62828;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .btn-order {
+            background-color: #d62828;
+            color: white;
+            font-weight: bold;
+        }
+        .btn-order:hover {
+            background-color: #a61c1c;
+        }
+        label {
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+
+
+    <div class="order-card">
+        <h2>🍕 Order Your Pizza</h2>
+        <form method='POST'>
+            {% csrf_token %}
+            <!-- Full Name -->
+            <div class="mb-3">
+                <label for="fullName" class="form-label">Full Name</label>
+                {{form.full_name|add_class:"form-control"}}
+            </div>
+
+            <!-- Phone Number -->
+            <div class="mb-3">
+                <label for="phone" class="form-label">Phone Number</label>
+                {{form.phone_number|add_class:"form-control"}}
+            </div>
+
+            <!-- Quantity -->
+            <div class="mb-3">
+                <label for="quantity" class="form-label">Quantity</label>
+                {{form.quantity|add_class:"form-control"}}
+            </div>
+
+            <!-- Shipping Address -->
+            <div class="mb-3">
+                <label for="address" class="form-label">Shipping Address</label>
+                {{form.Shipping_Address|add_class:"form-control"}}
+            </div>
+
+            <!-- Order Note -->
+            <div class="mb-3">
+                <label for="note" class="form-label">Order Note (Optional)</label>
+                {{form.Order_Notes|add_class:"form-control"}}
+            </div>
+
+            <!-- Submit -->
+            <div class="d-grid">
+                <button type="submit" class="btn btn-order btn-lg">Place Order</button>
+            </div>
+        </form>
+    </div>
+
+
+{% endblock content %}

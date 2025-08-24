@@ -1,0 +1,56 @@
+{% extends 'index.html' %}
+
+
+{% block content %}
+
+    <style>
+      body {
+            background-color: #fff8f0;
+            font-family: 'Arial', sans-serif;
+        }
+      .product-card {
+            border-radius: 15px;
+            overflow: hidden;
+            background-color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .product-card:hover {
+            transform: scale(1.03);
+        }
+        .product-img {
+            height: 200px;
+            object-fit: cover;
+        }
+        .btn-order {
+            background-color: #ff9800;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+
+    <div class="container my-5">
+      <h1 class="text-center">Welcome to My Pizzeria 🍕</h1>
+    </div>
+    <section class="py-5">
+    <div class="container">
+        <h2 class="mb-4 text-center fw-bold text-danger">🍕 Our Latest Pizzas</h2>
+        <div class="row g-4">
+            {% for product in products|slice:":6" %}
+            <div class="col-md-4">
+                <div class="product-card">
+                    <img src="{{ product.image.url }}" class="w-100 product-img" alt="{{ product.name }}">
+                    <div class="p-3 text-center">
+                        <h5 class="fw-bold text-danger">{{ product.name }}</h5>
+                        <p class="text-muted">{{ product.descriptions|truncatewords:10 }}</p>
+                        <p class="fw-bold text-success">${{ product.price }}</p>
+                        <a href="{% url 'Order' product.id %}" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock content %}
+    
